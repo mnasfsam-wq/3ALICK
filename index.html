@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Likes Bot - الأسطوري</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #0f172a; background-image: radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%), radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%), radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%); background-attachment: fixed; color: white; font-family: 'Outfit', sans-serif; }
+        .glass-panel { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+        .input-field { background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease; }
+        .input-field:focus { border-color: #818cf8; outline: none; background: rgba(15, 23, 42, 0.8); }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="glass-panel rounded-2xl w-full max-w-lg p-8 animate-fade-in relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"></div>
+        
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-400">Send Likes Bot</h1>
+            <p class="text-slate-400 text-sm font-light">بوابتك لزيادة لايكات فري فاير مجاناً</p>
+        </div>
+
+        <form id="likesForm" class="space-y-6">
+            <div>
+                <label class="block text-xs font-semibold text-indigo-300 uppercase tracking-wider mb-2">ID الحساب</label>
+                <input type="text" id="id" required placeholder="مثلاً: 123456789" class="input-field w-full px-4 py-3 rounded-xl text-white">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-indigo-300 uppercase tracking-wider mb-2">كود الكوبون</label>
+                <div class="relative">
+                    <input type="text" id="coupon" required placeholder="أدخل الكوبون هنا" class="input-field w-full px-4 py-3 rounded-xl text-white pr-10">
+                    <div id="couponStatusIcon" class="absolute right-3 top-1/2 -translate-y-1/2"></div>
+                </div>
+                <div id="couponFeedback" class="mt-2 text-xs hidden font-medium"></div>
+            </div>
+
+            <button type="submit" id="submitBtn" class="w-full group relative overflow-hidden rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 p-px">
+                <div class="relative flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-8 py-3 hover:bg-transparent transition-all duration-300">
+                    <span class="font-bold text-white">ابدأ إرسال اللايكات</span>
+                </div>
+            </button>
+        </form>
+
+        <div id="resultArea" class="mt-6 hidden p-4 rounded-xl border border-slate-700 bg-slate-800/50">
+            <h3 id="statusHeader" class="text-sm font-bold mb-2 flex items-center gap-2"></h3>
+            <pre id="responseText" class="text-xs text-slate-300 font-mono p-2 bg-slate-900/50 rounded"></pre>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
